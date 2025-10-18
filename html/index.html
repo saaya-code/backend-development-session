@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> API Tester</title>
+</head>
+<body>
+  <div class="buttons">
+    <button id="node-btn">Call Node API</button>
+    <button id="python-btn">Call Python API</button>
+  </div>
+  <div id="result"></div>
+  <script>
+    const pythonURL = "http://127.0.0.1:8000";
+    const jsURL = "http://127.0.0.1:3000";
+    const nodeBtn = document.getElementById("node-btn");
+    const pythonBtn = document.getElementById("python-btn");
+    const result = document.getElementById("result");
+    pythonBtn.onclick = () => {
+      fetch(`${pythonURL}/data`).then((response)=>{
+        return response.json()
+      }).then((data=>{
+        result.innerHTML = `${JSON.stringify(data)}` 
+      }))
+    }
+      nodeBtn.onclick = () => {
+      fetch(`${jsURL}/data`).then((response)=>{
+        return response.json()
+      }).then((data=>{
+        result.innerHTML = `${JSON.stringify(data)}` 
+      }))
+    }
+  </script>
+</body>
+</html>
